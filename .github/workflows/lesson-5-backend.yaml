@@ -5,7 +5,21 @@ on:
     branches:
       - lesson-5
 jobs:
+  security_test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Run PyCharm Security 
+        uses: tonybaloney/pycharm-security@master
+        with:
+          path: backend/
+          fail_on_warnings: "yes"
+
   unit_test:
+    needs: [security_test]
     runs-on: ubuntu-latest
     defaults:
       run:
